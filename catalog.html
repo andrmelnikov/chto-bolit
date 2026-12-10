@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Что болит? — Препараты и состояния</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">+</span>
+        <span class="brand__name">Что болит?</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Описание</a>
+        <a class="nav__link" href="test.html">Тестирование</a>
+        <a class="nav__link is-active" href="catalog.html">Препараты и состояния</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="section-head">
+      <span class="badge">Справочный раздел</span>
+      <h1 class="section-title">Список препаратов и состояний</h1>
+      <p class="section-sub">
+        Отдельный просмотр безрецептурных средств и состояний/симптомов без прохождения опроса.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="switch-bar">
+        <div class="segmented" role="tablist" aria-label="Переключение списка">
+          <button id="tab-meds" class="segmented__btn is-active" type="button" role="tab">Препараты</button>
+          <button id="tab-symptoms" class="segmented__btn" type="button" role="tab">Состояния и симптомы</button>
+        </div>
+
+        <div id="catalog-filter-wrap" class="filter-inline">
+          <label class="label" for="catalog-symptom-filter" style="margin-bottom: 4px;">Фильтр по состоянию / симптому</label>
+          <select id="catalog-symptom-filter" class="select">
+            <option value="all">Все позиции</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-list" class="cards-grid"></div>
+      <div id="symptoms-directory" class="cards-grid" hidden></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

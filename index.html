@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Что болит?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#hero">
+        <span class="brand__mark" aria-hidden="true">+</span>
+        <span class="brand__name">Что болит?</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a class="nav__link" href="#hero">Главная</a>
+        <a class="nav__link" href="#check-entry">Проверка</a>
+        <a class="nav__link" href="#catalog">Препараты и состояния</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1-й экран: описание по центру -->
+    <section id="hero" class="screen screen--hero">
+      <div class="container hero__center">
+        <h1 class="hero__title">Что болит?</h1>
+        <p class="hero__desc">
+          Справочный сайт для взрослых (18–60 лет), который помогает сориентироваться при обычном недомогании:
+          показывает безрецептурные средства под выбранные симптомы и заранее предупреждает, если лучше сразу пойти к врачу.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="test.html">Пройти опрос</a>
+          <a class="btn btn-secondary" href="#catalog">Список препаратов и состояний</a>
+        </div>
+
+        <div class="hero__highlights">
+          <div class="mini-card">
+            <strong>Сначала безопасность</strong>
+            <span>«Красные флаги» проверяются до того, как покажется список лекарств.</span>
+          </div>
+          <div class="mini-card">
+            <strong>Опора на инструкции</strong>
+            <span>Показания и ограничения сверяются по инструкциям к препаратам.</span>
+          </div>
+          <div class="mini-card">
+            <strong>По делу</strong>
+            <span>Действующее вещество, форма выпуска, возраст и срок приёма без врача.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-й экран: блок с кнопкой перехода на страницу опроса -->
+    <section id="check-entry" class="screen screen--check">
+      <div class="container">
+        <div class="check-box card">
+          <h2 class="section-title">Проверка по симптомам</h2>
+          <p class="section-sub">
+            Откройте форму опроса, отметьте симптомы, возраст, длительность и температуру. Если есть тревожные признаки, сервис сразу скажет обратиться к врачу.
+          </p>
+
+          <div class="check-steps">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <span>Выбираете симптомы и указываете возраст, дни и температуру</span>
+            </div>
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <span>Проверяются «красные флаги» и ограничения</span>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <span>Появляется предупреждение врача или список безрецептурных средств</span>
+            </div>
+          </div>
+
+          <div class="card__actions">
+            <a class="btn btn-primary" href="test.html">Перейти к опросу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-й экран: список препаратов и состояний -->
+    <section id="catalog" class="screen screen--catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Препараты и состояния</h2>
+          <p class="section-sub">
+            Можно полистать безрецептурные средства или переключиться на список симптомов и состояний.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="switch-bar">
+            <div class="segmented" role="tablist" aria-label="Переключение списка">
+              <button id="tab-meds" class="segmented__btn is-active" type="button" role="tab">Препараты</button>
+              <button id="tab-symptoms" class="segmented__btn" type="button" role="tab">Состояния и симптомы</button>
+            </div>
+
+            <div id="catalog-filter-wrap" class="filter-inline">
+              <label class="label" for="catalog-symptom-filter" style="margin-bottom: 4px;">Фильтр по симптому</label>
+              <select id="catalog-symptom-filter" class="select">
+                <option value="all">Все препараты</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catalog-list" class="cards-grid"></div>
+          <div id="symptoms-directory" class="cards-grid" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

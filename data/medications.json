@@ -1,0 +1,67 @@
+[
+  {
+    "id": "paracetamol_tab",
+    "inn": "Парацетамол",
+    "trade_names": ["Парацетамол", "Эффералган", "Панадол"],
+    "form": "Таблетки",
+    "otc": true,
+    "min_age": 12,
+    "pregnancy_allowed": false,
+    "max_days_self": 3,
+    "indications": ["fever_mild", "headache", "sore_throat"],
+    "contraindications_note": "Тяжёлые нарушения функции печени, гиперчувствительность; не превышать суточную дозу и избегать сочетаний с другими парацетамолсодержащими средствами.",
+    "grls_ref": "Сверить по инструкции ГРЛС (указать № РУ)"
+  },
+  {
+    "id": "ibuprofen_tab",
+    "inn": "Ибупрофен",
+    "trade_names": ["Ибупрофен", "Нурофен"],
+    "form": "Таблетки, покрытые оболочкой",
+    "otc": true,
+    "min_age": 12,
+    "pregnancy_allowed": false,
+    "max_days_self": 3,
+    "indications": ["headache", "sore_throat", "fever_mild"],
+    "contraindications_note": "Язвенная болезнь ЖКТ в фазе обострения, тяжёлая почечная/печёночная или сердечная недостаточность, «аспириновая» астма.",
+    "grls_ref": "Сверить по инструкции ГРЛС (указать № РУ)"
+  },
+  {
+    "id": "xylometazoline_spray",
+    "inn": "Ксилометазолин",
+    "trade_names": ["Ксилометазолин", "Отривин", "Тизин"],
+    "form": "Спрей или капли назальные",
+    "otc": true,
+    "min_age": 18,
+    "pregnancy_allowed": false,
+    "max_days_self": 5,
+    "indications": ["runny_nose"],
+    "contraindications_note": "Атрофический ринит, закрытоугольная глаукома, выраженный атеросклероз или артериальная гипертензия; не применять дольше указанного в инструкции срока.",
+    "grls_ref": "Сверить по инструкции ГРЛС (указать № РУ)"
+  },
+  {
+    "id": "cetirizine_tab",
+    "inn": "Цетиризин",
+    "trade_names": ["Цетиризин", "Зиртек", "Цетрин"],
+    "form": "Таблетки, покрытые плёночной оболочкой",
+    "otc": true,
+    "min_age": 6,
+    "pregnancy_allowed": false,
+    "max_days_self": 5,
+    "indications": ["mild_allergy", "runny_nose"],
+    "contraindications_note": "Терминальная стадия почечной недостаточности, индивидуальная непереносимость компонентов.",
+    "grls_ref": "Сверить по инструкции ГРЛС (указать № РУ)"
+  },
+  {
+    "id": "almagel_susp",
+    "inn": "Алгелдрат + Магния гидроксид",
+    "trade_names": ["Алмагель", "Маалокс"],
+    "form": "Суспензия для приёма внутрь",
+    "otc": true,
+    "min_age": 10,
+    "pregnancy_allowed": false,
+    "max_days_self": 5,
+    "indications": ["heartburn"],
+    "contraindications_note": "Выраженное нарушение функции почек, болезнь Альцгеймера, гипофосфатемия; соблюдать интервал с приёмом других лекарств.",
+    "grls_ref": "Сверить по инструкции ГРЛС (указать № РУ)"
+  }
+]
