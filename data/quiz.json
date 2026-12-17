@@ -1,6 +1,8 @@
 {
-  "audience": { "minAgeYears": 18, "maxAgeYears": 60 },
-
+  "audience": {
+    "minAgeYears": 18,
+    "maxAgeYears": 60
+  },
   "categories": {
     "head_general": "Голова и общее самочувствие",
     "throat_voice": "Горло и голос",
@@ -10,21 +12,24 @@
     "skin_muscles_minor": "Кожа, мышцы и мелкие бытовые повреждения",
     "other": "Другое / не уверен в категории"
   },
-
   "noFallbackThreshold": 5,
-
   "fallbackConfig": {
     "freeInput": {
       "questionId": "free_input",
       "prompt": "Опишите вашу проблему",
       "routeTo": "AI-agent",
-      "collectAnswers": ["no", "no_match"],
-      "onTrigger": ["five_no_answers", "no_symptom_matches"]
+      "collectAnswers": [
+        "no",
+        "no_match"
+      ],
+      "onTrigger": [
+        "five_no_answers",
+        "no_symptom_matches"
+      ]
     },
     "noFallbackThreshold": 5,
     "description": "Если за ветку собрано пять ответов «Нет» или ветка завершена без совпадений с симптомами — свободный ввод «Опишите вашу проблему» и собранные ответы передаются ИИ-агенту."
   },
-
   "questions": [
     {
       "id": "h_entry",
@@ -49,9 +54,9 @@
       "symptomId": "fever_mild",
       "redFlagId": null,
       "next": {
-        "yes": "h_duration_flag",
-        "no": "h_duration_flag",
-        "unknown": "h_duration_flag"
+        "yes": "h_onset",
+        "no": "h_onset",
+        "unknown": "h_onset"
       }
     },
     {
@@ -67,8 +72,7 @@
         "no": "END_SURVEY",
         "unknown": "END_SURVEY"
       }
-    } ,
-
+    },
     {
       "id": "tv_entry",
       "category": "throat_voice",
@@ -125,7 +129,6 @@
         "unknown": "END_SURVEY"
       }
     },
-
     {
       "id": "na_entry",
       "category": "nose_airways",
@@ -150,8 +153,8 @@
       "redFlagId": null,
       "next": {
         "yes": "na_sob_flag",
-        "no": "END_SURVEY",
-        "unknown": "END_SURVEY"
+        "no": "na_sob_flag",
+        "unknown": "na_sob_flag"
       }
     },
     {
@@ -196,7 +199,6 @@
         "unknown": "END_SURVEY"
       }
     },
-
     {
       "id": "gs_entry",
       "category": "gi_stomach",
@@ -221,7 +223,7 @@
       "redFlagId": "too_long",
       "next": {
         "yes": "STOP_RED_FLAG",
-        "no": "gs_bleeding_flag",
+        "no": "gs_pain",
         "unknown": "gs_bleeding_flag"
       }
     },
@@ -253,7 +255,6 @@
         "unknown": "END_SURVEY"
       }
     },
-
     {
       "id": "ae_entry",
       "category": "allergy_eyes",
@@ -263,9 +264,9 @@
       "symptomId": "mild_allergy",
       "redFlagId": null,
       "next": {
-        "yes": "ae_sob_flag",
-        "no": "END_SURVEY",
-        "unknown": "END_SURVEY"
+        "yes": "ae_swelling_flag",
+        "no": "ae_swelling_flag",
+        "unknown": "ae_swelling_flag"
       }
     },
     {
@@ -296,14 +297,13 @@
         "unknown": "END_SURVEY"
       }
     },
-
     {
       "id": "sm_entry",
       "category": "skin_muscles_minor",
       "isEntryQuestion": true,
       "isRedFlag": false,
       "text": "Есть ли лёгкий зуд или единичные высыпания?",
-      "symptomId": null,
+      "symptomId": "skin_itch",
       "redFlagId": null,
       "next": {
         "yes": "sm_muscle",
@@ -317,7 +317,7 @@
       "isEntryQuestion": false,
       "isRedFlag": false,
       "text": "Есть ли мышечная боль или крепатура?",
-      "symptomId": null,
+      "symptomId": "muscle_pain",
       "redFlagId": null,
       "next": {
         "yes": "sm_rash_fever_flag",
@@ -335,7 +335,7 @@
       "redFlagId": "rash_with_fever",
       "next": {
         "yes": "STOP_RED_FLAG",
-        "no": "sm_pregnancy",
+        "no": "sm_injury",
         "unknown": "sm_pregnancy"
       }
     },
@@ -353,7 +353,6 @@
         "unknown": "END_SURVEY"
       }
     },
-
     {
       "id": "ot_entry",
       "category": "other",
@@ -408,6 +407,86 @@
         "yes": "STOP_RED_FLAG",
         "no": "END_SURVEY",
         "unknown": "END_SURVEY"
+      }
+    },
+    {
+      "id": "gs_pain",
+      "category": "gi_stomach",
+      "isEntryQuestion": false,
+      "isRedFlag": false,
+      "text": "Есть ли сильная или нарастающая боль в животе?",
+      "symptomId": null,
+      "redFlagId": null,
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "gs_vomiting"
+      }
+    },
+    {
+      "id": "gs_vomiting",
+      "category": "gi_stomach",
+      "isEntryQuestion": false,
+      "isRedFlag": false,
+      "text": "Есть ли повторная рвота или вы не можете удерживать жидкость?",
+      "symptomId": null,
+      "redFlagId": null,
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "gs_bleeding_flag"
+      }
+    },
+    {
+      "id": "sm_injury",
+      "category": "skin_muscles_minor",
+      "isEntryQuestion": false,
+      "isRedFlag": true,
+      "text": "Есть ли большая/глубокая рана, ожог больше ладони, сильный отёк или невозможность двигать конечностью?",
+      "symptomId": null,
+      "redFlagId": "serious_injury",
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "sm_duration"
+      }
+    },
+    {
+      "id": "sm_duration",
+      "category": "skin_muscles_minor",
+      "isEntryQuestion": false,
+      "isRedFlag": true,
+      "text": "Боль или раздражение быстро усиливаются либо не улучшаются несколько дней?",
+      "symptomId": null,
+      "redFlagId": "worsening_or_persistent",
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "sm_pregnancy"
+      }
+    },
+    {
+      "id": "h_onset",
+      "category": "head_general",
+      "isEntryQuestion": false,
+      "isRedFlag": false,
+      "text": "Головная боль возникла внезапно и очень сильно или сопровождается слабостью/онемением, нарушением речи или зрения?",
+      "symptomId": null,
+      "redFlagId": null,
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "h_duration_flag",
+        "unknown": "h_duration_flag"
+      }
+    },
+    {
+      "id": "ae_swelling_flag",
+      "category": "allergy_eyes",
+      "isEntryQuestion": false,
+      "isRedFlag": true,
+      "text": "Есть ли отёк языка/горла, затруднение дыхания или быстро нарастающий отёк лица?",
+      "symptomId": null,
+      "redFlagId": "allergy_emergency",
+      "next": {
+        "yes": "STOP_RED_FLAG",
+        "no": "ae_sob_flag",
+        "unknown": "ae_sob_flag"
       }
     }
   ]
