@@ -36,8 +36,8 @@
       "redFlagId": null,
       "next": {
         "yes": "h_fever",
-        "no": "END_SURVEY",
-        "unknown": "END_SURVEY"
+        "no": "h_fever",
+        "unknown": "h_fever"
       }
     },
     {
@@ -45,13 +45,13 @@
       "category": "head_general",
       "isEntryQuestion": false,
       "isRedFlag": false,
-      "text": "Есть ли повышенная температура ниже 38–39 °C?",
+      "text": "Температура ниже 38–39 °C?",
       "symptomId": "fever_mild",
       "redFlagId": null,
       "next": {
         "yes": "h_duration_flag",
-        "no": "END_SURVEY",
-        "unknown": "END_SURVEY"
+        "no": "h_duration_flag",
+        "unknown": "h_duration_flag"
       }
     },
     {
@@ -59,57 +59,15 @@
       "category": "head_general",
       "isEntryQuestion": false,
       "isRedFlag": true,
-      "text": "Симптомы длится более 5 дней без улучшения?",
+      "text": "Симптомы длятся более 5 дней без улучшения?",
       "symptomId": null,
       "redFlagId": "too_long",
-      "next": {
-        "yes": "STOP_RED_FLAG",
-        "no": "h_temp39",
-        "unknown": "h_temp39"
-      }
-    },
-    {
-      "id": "h_temp39",
-      "category": "head_general",
-      "isEntryQuestion": false,
-      "isRedFlag": true,
-      "text": "Есть ли температура выше 39 °C?",
-      "symptomId": null,
-      "redFlagId": "temp_over_39",
-      "next": {
-        "yes": "STOP_RED_FLAG",
-        "no": "h_temp38_3d",
-        "unknown": "h_temp38_3d"
-      }
-    },
-    {
-      "id": "h_temp38_3d",
-      "category": "head_general",
-      "isEntryQuestion": false,
-      "isRedFlag": true,
-      "text": "Есть ли температура выше 38 °C дольше 3 дней?",
-      "symptomId": null,
-      "redFlagId": "temp_over_38_3d",
-      "next": {
-        "yes": "STOP_RED_FLAG",
-        "no": "h_pregnancy",
-        "unknown": "h_pregnancy"
-      }
-    },
-    {
-      "id": "h_pregnancy",
-      "category": "head_general",
-      "isEntryQuestion": false,
-      "isRedFlag": true,
-      "text": "Вы беременны или кормите грудью?",
-      "symptomId": null,
-      "redFlagId": "pregnancy_bf",
       "next": {
         "yes": "STOP_RED_FLAG",
         "no": "END_SURVEY",
         "unknown": "END_SURVEY"
       }
-    },
+    } ,
 
     {
       "id": "tv_entry",
@@ -130,7 +88,7 @@
       "category": "throat_voice",
       "isEntryQuestion": false,
       "isRedFlag": false,
-      "text": "Есть ли повышенная температура ниже 38–39 °C?",
+      "text": "Температура ниже 38–39 °C?",
       "symptomId": "fever_mild",
       "redFlagId": null,
       "next": {
@@ -151,20 +109,6 @@
         "yes": "STOP_RED_FLAG",
         "no": "tv_temp39",
         "unknown": "tv_temp39"
-      }
-    },
-    {
-      "id": "tv_temp39",
-      "category": "throat_voice",
-      "isEntryQuestion": false,
-      "isRedFlag": true,
-      "text": "Есть ли температура выше 39 °C?",
-      "symptomId": null,
-      "redFlagId": "temp_over_39",
-      "next": {
-        "yes": "STOP_RED_FLAG",
-        "no": "tv_pregnancy",
-        "unknown": "tv_pregnancy"
       }
     },
     {
@@ -334,8 +278,8 @@
       "redFlagId": "shortness_of_breath",
       "next": {
         "yes": "STOP_RED_FLAG",
-        "no": "ae_pregnancy",
-        "unknown": "ae_pregnancy"
+        "no": "END_SURVEY",
+        "unknown": "END_SURVEY"
       }
     },
     {
