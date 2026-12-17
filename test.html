@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Что болит? — Опрос</title>
+  <title>Что болит?</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,44 +13,49 @@
         <span class="brand__mark" aria-hidden="true">+</span>
         <span class="brand__name">Что болит?</span>
       </a>
-
       <nav class="nav" aria-label="Навигация">
-        <a class="nav__link" href="index.html#hero">Главная</a>
-        <a class="nav__link" href="index.html#check-entry">Проверка</a>
-        <a class="nav__link" href="index.html#catalog">Препараты и состояния</a>
+        <a class="nav__link" href="index.html">Главная</a>
       </nav>
     </div>
   </header>
 
   <main class="container page-section">
-    <div class="section-head">
-      <a class="back-link" href="index.html#check-entry">← Назад</a>
-      <h1 class="section-title">Опрос по симптомам</h1>
-      <p class="section-sub">
-        Ответьте «Да», «Нет» или «Не знаю» сначала на общие вопросы, затем на уточняющие.
-      </p>
+    <a class="back-link" href="index.html">← Назад</a>
+    <h1 class="section-title">Что болит?</h1>
+
+    <div class="notice-caution" style="margin-bottom: 16px;">
+      <strong>Важно:</strong> справочная информация по инструкциям ГРЛС, не заменяет врача. При тревожных признаках — сразу к врачу.
     </div>
 
     <div class="card">
       <div class="block">
-        <h2 class="block__title">1. Общие вопросы</h2>
-        <p class="hint">Сначала проверяем базовые условия и тревожные признаки.</p>
-        <div id="general-questions-list" class="qa-list"></div>
+        <h2 class="block__title">Категория</h2>
+        <div id="category-chips" class="chip-list"></div>
       </div>
 
-      <div class="block">
-        <h2 class="block__title">2. Уточняющие вопросы</h2>
-        <p class="hint">Отметьте, есть ли у вас перечисленные симптомы.</p>
-        <div id="detail-questions-list" class="qa-list"></div>
+      <div id="question-block" class="block" hidden>
+        <div id="question-panel" class="qa-list"></div>
       </div>
 
       <div class="card__actions">
-        <button id="run-check-btn" class="btn btn-primary" type="button">Показать результат</button>
-        <button id="reset-check-btn" class="btn btn-secondary" type="button">Сбросить</button>
+        <button id="reset-test-btn" class="btn btn-secondary" type="button">Сбросить</button>
       </div>
     </div>
 
     <div id="result-panel" class="result-area" hidden></div>
+
+    <div id="free-input-block" class="card" style="margin-top: 16px;" hidden>
+      <label class="label" for="problem-text">Опишите вашу проблему подробнее</label>
+      <textarea
+        id="problem-text"
+        class="textarea"
+        rows="3"
+        placeholder="Например: лёгкая головная боль с утра, першит в горле, зуд кожи..."
+      ></textarea>
+      <div class="card__actions" style="margin-top: 12px;">
+        <button id="send-agent-btn" class="btn btn-primary" type="button">Показать рекомендации</button>
+      </div>
+    </div>
   </main>
 
   <script src="app.js"></script>

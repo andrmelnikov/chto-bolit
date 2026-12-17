@@ -582,3 +582,113 @@ body {
   border-color: var(--accent);
   color: #ffffff;
 }
+
+/* Пошаговый опрос на test.html */
+
+.chip-btn {
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chip-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip-btn.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Оговорка при «Не знаю» на тревожном вопросе */
+
+.notice-caution {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* Плавная лента вопросов в одном блоке */
+.qa-step {
+  overflow: hidden;
+  transition: max-height 0.28s ease, opacity 0.24s ease, transform 0.24s ease, margin 0.24s ease;
+  max-height: 420px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.qa-step.is-entering {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.qa-step.is-leaving {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  margin-top: 0;
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+.tri-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html {
+  font-size: clamp(16px, 0.9vw + 10px, 18px);
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 18.5px;
+  }
+
+  .container {
+    max-width: 1120px;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 20px;
+  }
+
+  .container {
+    max-width: 1240px;
+  }
+}
