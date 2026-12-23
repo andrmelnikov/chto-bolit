@@ -22,7 +22,7 @@
 
   <main>
     <section id="hero" class="screen screen--hero">
-      <div class="container hero__center">
+      <div class="container hero__center page-enter" data-page-enter>
         <h1 class="hero__title">Что болит?</h1>
         <p class="hero__desc">
           Справочный сервис для взрослых (18–60 лет) при обычном недомогании: помогает сориентироваться по симптомам, сначала проверяет тревожные признаки и подсказывает немедикаментозные шаги или безрецептурные средства по инструкциям ГРЛС.
@@ -51,5 +51,34 @@
   </main>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const targets = Array.from(document.querySelectorAll("[data-page-enter]"));
+      if (!targets.length) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        targets.forEach((el) => el.classList.add("is-ready"));
+        return;
+      }
+
+      let revealed = false;
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            targets.forEach((el) => el.classList.add("is-ready"));
+          });
+        });
+      }
+
+      if (document.readyState === "complete") {
+        reveal();
+      } else {
+        window.addEventListener("load", reveal, { once: true });
+        window.setTimeout(reveal, 1200);
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -3,8 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Что болит?</title>
+  <title>Что болит? — Опрос</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Нижние блоки результатов всегда скрыты — итог только в модалке */
+    #result-panel,
+    #agent-feedback,
+    .result-area {
+      display: none !important;
+    }
+
+    /* Жёсткое скрытие кнопки до появления готового результата */
+    #open-verdict-btn.is-hidden {
+      display: none !important;
+    }
+
+    /* Всплывающее окно «Ваш вердикт» с плавным открытием и закрытием */
+    .verdict-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .verdict-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .verdict-modal__backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .verdict-modal.is-open .verdict-modal__backdrop {
+      opacity: 1;
+    }
+    .verdict-modal__dialog {
+      position: relative;
+      z-index: 1;
+      width: min(820px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .verdict-modal.is-open .verdict-modal__dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .verdict-modal__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .verdict-modal__eyebrow {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0f6b7a;
+    }
+    .verdict-modal__title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      color: #0f172a;
+    }
+    .verdict-modal__body {
+      padding: 24px 0;
+      overflow: auto;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .verdict-modal__body h2,
+    .verdict-modal__body h3,
+    .verdict-modal__body h4 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .verdict-modal__body .notice-doctor {
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #7f1d1d;
+    }
+    .verdict-modal__body .cards-grid {
+      margin-top: 16px;
+    }
+    .verdict-section + .verdict-section {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .verdict-modal__footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .verdict-modal,
+      .verdict-modal__backdrop,
+      .verdict-modal__dialog {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .verdict-modal {
+        padding: 12px;
+      }
+      .verdict-modal__dialog {
+        padding: 20px;
+        border-radius: 16px;
+      }
+      .verdict-modal__body {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -13,6 +157,7 @@
         <span class="brand__mark" aria-hidden="true">+</span>
         <span class="brand__name">Что болит?</span>
       </a>
+
       <nav class="nav" aria-label="Навигация">
         <a class="nav__link" href="index.html">Главная</a>
       </nav>
@@ -20,44 +165,228 @@
   </header>
 
   <main class="container page-section">
-    <a class="back-link" href="index.html">← Назад</a>
-    <h1 class="section-title">Что болит?</h1>
+    <div class="section-head page-enter" data-page-enter>
+      <a class="back-link" href="index.html">← Назад</a>
+      <h1 class="section-title">Что болит?</h1>
+    </div>
 
-    <div class="notice-caution" style="margin-bottom: 16px;">
+    <div class="disclaimer page-enter page-enter--delay-1" data-page-enter role="note">
       <strong>Важно:</strong> справочная информация по инструкциям ГРЛС, не заменяет врача. При тревожных признаках — сразу к врачу.
     </div>
 
-    <div class="card">
+    <section class="card page-enter page-enter--delay-2" data-page-enter aria-label="Опрос">
       <div class="block">
         <h2 class="block__title">Категория</h2>
         <div id="category-chips" class="chip-list"></div>
       </div>
 
-      <div id="question-block" class="block" hidden>
+      <div class="block" id="question-block" hidden>
         <div id="question-panel" class="qa-list"></div>
+        <div id="step-progress" class="hint"></div>
+      </div>
+
+      <div class="block" id="free-input-block" hidden>
+        <h2 class="block__title">Опишите вашу проблему</h2>
+        <label class="label" for="problem-text">Что беспокоит</label>
+        <textarea
+          id="problem-text"
+          class="input textarea"
+          rows="4"
+          placeholder="Например: першит горло второй день, температура 37.2..."
+        ></textarea>
+        <div class="card__actions">
+          <button id="send-agent-btn" class="btn btn-primary" type="button">Отправить</button>
+        </div>
       </div>
 
       <div class="card__actions">
         <button id="reset-test-btn" class="btn btn-secondary" type="button">Сбросить</button>
+        <button
+          id="open-verdict-btn"
+          class="btn btn-primary is-hidden"
+          type="button"
+          hidden
+          disabled
+        >
+          Посмотреть вердикт
+        </button>
       </div>
-    </div>
+    </section>
 
-    <div id="result-panel" class="result-area" hidden></div>
-
-    <div id="free-input-block" class="card" style="margin-top: 16px;" hidden>
-      <label class="label" for="problem-text">Опишите вашу проблему подробнее</label>
-      <textarea
-        id="problem-text"
-        class="textarea"
-        rows="3"
-        placeholder="Например: лёгкая головная боль с утра, першит в горле, зуд кожи..."
-      ></textarea>
-      <div class="card__actions" style="margin-top: 12px;">
-        <button id="send-agent-btn" class="btn btn-primary" type="button">Показать рекомендации</button>
-      </div>
-    </div>
+    <!-- Буферы для app.js: на странице никогда не показываются, читаются только в модалку -->
+    <div id="result-panel" class="result-area" hidden aria-hidden="true"></div>
+    <div id="agent-feedback" class="result-area" hidden aria-hidden="true"></div>
   </main>
 
+  <!-- Всплывающая страница с результатами -->
+  <div
+    id="verdict-modal"
+    class="verdict-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="verdict-title"
+    aria-hidden="true"
+  >
+    <div class="verdict-modal__backdrop" data-close-verdict></div>
+    <div class="verdict-modal__dialog">
+      <div class="verdict-modal__head">
+        <div>
+          <p class="verdict-modal__eyebrow">Итог опроса</p>
+          <h2 id="verdict-title" class="verdict-modal__title">Ваш вердикт</h2>
+        </div>
+        <button id="close-verdict-btn" class="btn btn-secondary" type="button" aria-label="Закрыть окно">
+          Закрыть
+        </button>
+      </div>
+
+      <div id="verdict-body" class="verdict-modal__body"></div>
+
+      <div class="verdict-modal__footer">
+        <button id="verdict-reset-btn" class="btn btn-secondary" type="button">Пройти заново</button>
+        <button type="button" class="btn btn-primary" data-close-verdict>Понятно</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const targets = Array.from(document.querySelectorAll("[data-page-enter]"));
+      if (targets.length) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          targets.forEach((el) => el.classList.add("is-ready"));
+        } else {
+          let revealed = false;
+          const reveal = () => {
+            if (revealed) return;
+            revealed = true;
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                targets.forEach((el) => el.classList.add("is-ready"));
+              });
+            });
+          };
+
+          if (document.readyState === "complete") {
+            reveal();
+          } else {
+            window.addEventListener("load", reveal, { once: true });
+            window.setTimeout(reveal, 1200);
+          }
+        }
+      }
+
+      const CLOSE_MS = 290;
+      const openBtn = document.getElementById("open-verdict-btn");
+      const modal = document.getElementById("verdict-modal");
+      const body = document.getElementById("verdict-body");
+      const resultPanel = document.getElementById("result-panel");
+      const agentFeedback = document.getElementById("agent-feedback");
+      const closeBtn = document.getElementById("close-verdict-btn");
+      const resetModalBtn = document.getElementById("verdict-reset-btn");
+      const mainResetBtn = document.getElementById("reset-test-btn");
+
+      if (!openBtn || !modal || !body) return;
+
+      let closeTimer = null;
+
+      function keepHiddenBuffer(el) {
+        if (!el) return;
+        if (!el.hidden) el.hidden = true;
+        el.setAttribute("aria-hidden", "true");
+      }
+
+      function getReadySections() {
+        const sections = [];
+        if (resultPanel && resultPanel.textContent.trim().length > 0 && resultPanel.innerHTML.trim().length > 0) {
+          sections.push(`<div class="verdict-section">${resultPanel.innerHTML}</div>`);
+        }
+        if (agentFeedback && agentFeedback.textContent.trim().length > 0 && agentFeedback.innerHTML.trim().length > 0) {
+          sections.push(`<div class="verdict-section">${agentFeedback.innerHTML}</div>`);
+        }
+        return sections;
+      }
+
+      function syncVerdictButton() {
+        keepHiddenBuffer(resultPanel);
+        keepHiddenBuffer(agentFeedback);
+        const ready = getReadySections().length > 0;
+        openBtn.hidden = !ready;
+        openBtn.disabled = !ready;
+        openBtn.classList.toggle("is-hidden", !ready);
+      }
+
+      function openModal() {
+        const sections = getReadySections();
+        if (sections.length === 0) return;
+
+        window.clearTimeout(closeTimer);
+        body.innerHTML = sections.join("");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        requestAnimationFrame(() => {
+          modal.classList.add("is-open");
+        });
+      }
+
+      function closeModal(onAfterClose) {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => {
+          if (!modal.classList.contains("is-open")) {
+            body.innerHTML = "";
+          }
+          if (typeof onAfterClose === "function") onAfterClose();
+        }, CLOSE_MS);
+      }
+
+      function clearBuffersAndSync() {
+        if (resultPanel) resultPanel.innerHTML = "";
+        if (agentFeedback) agentFeedback.innerHTML = "";
+        syncVerdictButton();
+        requestAnimationFrame(syncVerdictButton);
+      }
+
+      const observer = new MutationObserver(syncVerdictButton);
+      const obsConfig = {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["hidden", "class", "style"]
+      };
+      if (resultPanel) observer.observe(resultPanel, obsConfig);
+      if (agentFeedback) observer.observe(agentFeedback, obsConfig);
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn?.addEventListener("click", () => closeModal());
+      modal.querySelectorAll("[data-close-verdict]").forEach((el) => {
+        el.addEventListener("click", () => closeModal());
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      mainResetBtn?.addEventListener("click", () => {
+        closeModal(clearBuffersAndSync);
+      });
+
+      resetModalBtn?.addEventListener("click", () => {
+        closeModal(() => {
+          mainResetBtn?.click();
+          clearBuffersAndSync();
+        });
+      });
+
+      syncVerdictButton();
+    })();
+  </script>
 </body>
 </html>
